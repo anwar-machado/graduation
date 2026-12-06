@@ -17,7 +17,7 @@ try {
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(ROOT, "public");
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
-const securityHeaders = config.headers[0].headers;
+const securityHeaders = config.headers.find((h) => h.source === "/(.*)").headers;
 const rewrites = Object.fromEntries(config.rewrites.map((r) => [r.source, r.destination]));
 
 // Funções de api/ (mesmos arquivos que rodam na Vercel)
@@ -31,6 +31,7 @@ const MIME = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".ics": "text/calendar; charset=utf-8",
 };
 
 function staticFile(pathname) {

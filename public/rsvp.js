@@ -17,6 +17,33 @@ const NAME_RE = /^[\p{L}\p{M}' .-]+$/u;
   $("badgeShape").setAttribute("d", "M" + pts.join("L") + "Z");
 })();
 
+// ---------------------------------------------------------------------------
+// Adicionar ao calendário (iPhone: .ics nativo | Android: Google Calendar)
+// ---------------------------------------------------------------------------
+const GOOGLE_CAL =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" + encodeURIComponent("Festa de Graduação 🎓") +
+  "&dates=20261213T130000Z/20261213T170000Z" + // 15h–19h em Maputo (UTC+2)
+  "&location=" + encodeURIComponent("Zaitoon – Galaxy, Maputo") +
+  "&details=" + encodeURIComponent("Vem celebrar esta conquista connosco!");
+
+const ua = navigator.userAgent;
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(ua);
+
+document.querySelectorAll(".cal-link").forEach((a) => {
+  if (isAndroid) {
+    a.href = GOOGLE_CAL;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  }
+  // iPhone e computador: festa.ics (abre "Adicionar evento" no iOS; Outlook/Calendário no PC)
+});
+if (!isIOS && !isAndroid) {
+  $("altCal").href = GOOGLE_CAL;
+  $("altCal").hidden = false;
+}
+
 // A contagem é por nome: o mesmo nome atualiza a resposta, e um mesmo
 // celular pode responder por várias pessoas (uma de cada vez).
 
@@ -24,6 +51,7 @@ function openSheet(going, name) {
   const first = name.split(/\s+/)[0];
   const badge = $("badge");
   badge.classList.toggle("sad", !going);
+  document.querySelector(".sheet").classList.toggle("going", going); // botão do calendário só para quem vai
   $("badgeIcon").setAttribute("d", going ? "M33 51 L45 63 L68 39" : "M36 50 L64 50");
   $("sheetTitle").textContent = going ? "Presença confirmada!" : "Que pena!";
   $("sheetText").textContent = going
