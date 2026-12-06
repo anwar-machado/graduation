@@ -51,13 +51,20 @@ body {
   box-shadow: 0 10px 24px rgba(12, 46, 36, .18);
 }
 
-/* Foto de graduação: inteira, sem cortes */
-.photo {
-  display: block;
-  width: calc(100% + 16px);
-  height: auto;
-  border-radius: 18px;
+/* Mosaico com as fotos de graduação (4 colunas x 3 fileiras) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
   margin: -14px -8px 22px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 176 / 221;
 }
 
 .eyebrow {
