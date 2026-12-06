@@ -27,7 +27,7 @@ function openSheet(going, name) {
   $("badgeIcon").setAttribute("d", going ? "M33 51 L45 63 L68 39" : "M36 50 L64 50");
   $("sheetTitle").textContent = going ? "Presença confirmada!" : "Que pena!";
   $("sheetText").textContent = going
-    ? `Boa, ${first}! A tua presença ficou registada. Esperamos por ti na festa! 🎓`
+    ? `Boa, ${first}! A tua presença ficou registada. Esperamos por ti no dia 13 de dezembro, às 15h, no Zaitoon – Galaxy! 🎓`
     : `Obrigado por avisares, ${first}. Se mudares de ideias, é só voltar aqui.`;
 
   $("overlay").classList.add("open");
