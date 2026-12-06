@@ -32,7 +32,6 @@ const MIME = {
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
   ".ics": "text/calendar; charset=utf-8",
-  ".jpg": "image/jpeg",
 };
 
 function staticFile(pathname) {
