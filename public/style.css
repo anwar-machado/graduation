@@ -261,8 +261,16 @@ ul.list li:last-child { border-bottom: none; }
 }
 .avatar.yes { background: #e7f7dc; color: var(--green-dark); }
 .avatar.no { background: #fde8e8; color: #9b1c1c; }
-ul.list .name { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-ul.list .when { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+ul.list .info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+ul.list .name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ul.list .when { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.remove {
+  flex: none; border: none; cursor: pointer; font-family: inherit;
+  font-size: .8rem; font-weight: 600; padding: 7px 12px; border-radius: 999px;
+  background: var(--bg); color: var(--muted); transition: background .15s, color .15s;
+}
+.remove:hover { background: #fde8e8; color: #9b1c1c; }
+.remove.confirm { background: var(--no); color: #fff; }
 .empty { color: var(--muted); padding: 24px; text-align: center; justify-content: center; }
 
 /* Painel "Anotar no calendário" */
