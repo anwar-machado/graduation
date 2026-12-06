@@ -51,6 +51,15 @@ body {
   box-shadow: 0 10px 24px rgba(12, 46, 36, .18);
 }
 
+/* Foto de graduação: inteira, sem cortes */
+.photo {
+  display: block;
+  width: calc(100% + 16px);
+  height: auto;
+  border-radius: 18px;
+  margin: -14px -8px 22px;
+}
+
 .eyebrow {
   display: inline-block;
   font-size: .75rem;
