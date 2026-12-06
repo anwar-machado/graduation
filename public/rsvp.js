@@ -31,42 +31,60 @@ const ua = navigator.userAgent;
 const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/.test(ua);
 
-document.querySelectorAll(".cal-link").forEach((a) => {
-  if (isAndroid) {
-    a.href = GOOGLE_CAL;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-  }
-  // iPhone e computador: festa.ics (abre "Adicionar evento" no iOS; Outlook/Calendário no PC)
-});
-if (!isIOS && !isAndroid) {
+// iPhone e computador: festa.ics (abre "Adicionar evento" no iOS; Outlook/Calendário no PC)
+if (isAndroid) {
+  $("btnCal").href = GOOGLE_CAL;
+  $("btnCal").target = "_blank";
+  $("btnCal").rel = "noopener noreferrer";
+} else if (!isIOS) {
   $("altCal").href = GOOGLE_CAL;
   $("altCal").hidden = false;
+}
+
+// ---------------------------------------------------------------------------
+// Painéis
+// ---------------------------------------------------------------------------
+let lastGoing = false;
+
+function show(id, focusId) {
+  $(id).classList.add("open");
+  $(id).setAttribute("aria-hidden", "false");
+  setTimeout(() => $(focusId).focus(), 400);
+}
+
+function hide(id) {
+  $(id).classList.remove("open");
+  $(id).setAttribute("aria-hidden", "true");
 }
 
 // A contagem é por nome: o mesmo nome atualiza a resposta, e um mesmo
 // celular pode responder por várias pessoas (uma de cada vez).
 
 function openSheet(going, name) {
+  lastGoing = going;
   const first = name.split(/\s+/)[0];
   const badge = $("badge");
   badge.classList.toggle("sad", !going);
-  document.querySelector(".sheet").classList.toggle("going", going); // botão do calendário só para quem vai
+  $("btnDone").textContent = going ? "Continuar" : "Fechar";
   $("badgeIcon").setAttribute("d", going ? "M33 51 L45 63 L68 39" : "M36 50 L64 50");
   $("sheetTitle").textContent = going ? "Presença confirmada!" : "Que pena!";
   $("sheetText").textContent = going
     ? `Boa, ${first}! A tua presença ficou registada. Esperamos por ti no dia 13 de dezembro, às 15h, no Zaitoon – Galaxy! 🎓`
     : `Obrigado por avisares, ${first}. Se mudares de ideias, é só voltar aqui.`;
 
-  $("overlay").classList.add("open");
-  $("overlay").setAttribute("aria-hidden", "false");
+  show("overlay", "btnDone");
   if (going) setTimeout(launchConfetti, 350);
-  setTimeout(() => $("btnDone").focus(), 400);
 }
 
+// Fecha o painel de confirmação; quem vai passa para o painel do calendário
 function closeSheet() {
-  $("overlay").classList.remove("open");
-  $("overlay").setAttribute("aria-hidden", "true");
+  if (!$("overlay").classList.contains("open")) return;
+  hide("overlay");
+  if (lastGoing) setTimeout(() => show("calOverlay", "btnCal"), 380);
+}
+
+function closeCal() {
+  hide("calOverlay");
 }
 
 function invalid(message) {
@@ -113,4 +131,13 @@ $("btnNo").addEventListener("click", () => vote(false));
 nameInput.addEventListener("input", () => nameInput.classList.remove("shake"));
 $("btnDone").addEventListener("click", closeSheet);
 $("overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") closeSheet(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
+$("btnSkip").addEventListener("click", closeCal);
+$("calOverlay").addEventListener("click", (e) => { if (e.target.id === "calOverlay") closeCal(); });
+// Depois de abrir o calendário, fecha o painel (o calendário abre por cima ou noutra aba)
+$("btnCal").addEventListener("click", () => setTimeout(closeCal, 600));
+$("altCal").addEventListener("click", () => setTimeout(closeCal, 600));
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if ($("calOverlay").classList.contains("open")) closeCal();
+  else closeSheet();
+});

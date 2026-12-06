@@ -22,8 +22,7 @@
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
         </span>
-        <span><strong>13 de dezembro</strong><small>Domingo</small></span>
-        <a class="map-link cal-link" href="festa.ics">Lembrar-me</a>
+        <span><strong>Domingo, 13 de dezembro</strong><small>Data</small></span>
       </li>
       <li>
         <span class="ico" aria-hidden="true">
@@ -66,9 +65,22 @@
       </svg>
       <h2 id="sheetTitle">Presença confirmada!</h2>
       <p id="sheetText">Esperamos por ti na festa.</p>
-      <a class="btn cal cal-link" id="btnCal" href="festa.ics">📅 Adicionar ao calendário</a>
-      <a class="alt-cal" id="altCal" href="#" target="_blank" rel="noopener noreferrer" hidden>ou adicionar no Google Calendar</a>
       <button class="btn dark" id="btnDone">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Segundo painel (só para quem vai): anotar no calendário -->
+  <div class="overlay" id="calOverlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+      <div class="cal-page" aria-hidden="true">
+        <span class="cal-month">DEZ</span>
+        <span class="cal-day">13</span>
+      </div>
+      <h2 id="calTitle">Anotar no calendário?</h2>
+      <p id="calText">Domingo, 13 de dezembro, às 15h00 no Zaitoon – Galaxy. Anota já para receberes um lembrete antes da festa.</p>
+      <a class="btn dark" id="btnCal" href="festa.ics">📅 Anotar no calendário</a>
+      <a class="alt-cal" id="altCal" href="#" target="_blank" rel="noopener noreferrer" hidden>ou anotar no Google Calendar</a>
+      <button class="btn no" id="btnSkip">Agora não</button>
     </div>
   </div>
 
